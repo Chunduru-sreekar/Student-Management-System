@@ -1,6 +1,6 @@
 from PyQt6.QtGui import QAction
 from PyQt6.QtWidgets import QApplication, QVBoxLayout, QLabel, QWidget, QGridLayout, \
-    QGridLayout, QLineEdit, QPushButton, QMainWindow
+    QGridLayout, QLineEdit, QPushButton, QMainWindow, QTableWidget
 import sys
 from PyQt6.QtGui import QAction
 class MainWindow(QMainWindow):
@@ -17,6 +17,13 @@ class MainWindow(QMainWindow):
         about_action = QAction("About", self)
         help_menu_item.addAction(about_action)
 
+        self.tabel = QTableWidget()
+        self.tabel.setColumnCount(4)
+        self.tabel.setHorizontalHeaderLabels(("Id", "Name", "Course","Mobile"))
+        self.setCentralWidget(self.tabel)
+
+    def load_data(self):
+        self.tabel
 
 app = QApplication(sys.argv)
 age_calculator = MainWindow()
